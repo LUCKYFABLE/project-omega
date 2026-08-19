@@ -1,696 +1,1074 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>📊 Meu Portfolio - Bolsa de Valores</title>
-    <!-- Chart.js para gráficos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
-    </script>
-    <!-- Font Awesome para ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <style>
-        /* ===== RESET E BASE ===== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traço & Tinta — Ateliê de Ilustração por Encomenda</title>
+<meta name="description" content="Ilustrações digitais autorais sob encomenda. Retratos, personagens e cenas feitos à mão, do rascunho à arte final.">
 
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: #0b0e14;
-            color: #eaeef2;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 20px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
-        .dashboard {
-            max-width: 1280px;
-            width: 100%;
-        }
+<style>
+  :root{
+    --ink:#1c1a16;
+    --ink-soft:#27231d;
+    --ink-line: rgba(233,225,204,0.14);
+    --paper:#e9e1cc;
+    --paper-light:#f6f1e3;
+    --paper-dark:#d8cdae;
+    --sanguine:#a4402b;
+    --sanguine-light:#c66443;
+    --ultramarine:#33447c;
+    --ultramarine-dark:#212d55;
+    --brass:#b6893a;
+    --line: rgba(28,26,22,0.16);
+    --shadow: 0 18px 40px rgba(20,17,10,0.18);
+    --radius: 2px;
+  }
 
-        /* ===== HEADER ===== */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-bottom: 32px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #1e2630;
-        }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;}
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;line-height:1.65;}
+  .hand{
+    font-family:'Caveat', cursive;
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  section{position:relative;}
+  ::selection{background:var(--sanguine); color:var(--paper-light);}
 
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            background: linear-gradient(135deg, #60a5fa, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
+    outline:2px solid var(--sanguine);
+    outline-offset:3px;
+  }
 
-        .header-actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
 
-        .btn {
-            background: #1e2630;
-            border: none;
-            color: #c8d0d8;
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-        }
+  /* ---------- eyebrow / tags ---------- */
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--sanguine-light);
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--sanguine-light);
+    box-shadow:0 0 0 3px rgba(198,100,67,0.25);
+  }
+  section .eyebrow{ color: var(--sanguine); }
+  section .eyebrow::before{ background:var(--sanguine); box-shadow:0 0 0 3px rgba(164,64,43,0.16); }
 
-        .btn:hover {
-            background: #2a3440;
-            color: #fff;
-            transform: translateY(-1px);
-        }
+  /* ---------- header ---------- */
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:padding .35s ease, background .35s ease, box-shadow .35s ease;
+  }
+  .site-header::before{
+    content:"";
+    position:absolute; inset:0;
+    background:var(--ink);
+    opacity:0;
+    transition:opacity .35s ease;
+  }
+  .site-header.scrolled{ padding:12px 0; box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+  .site-header.scrolled::before{ opacity:1; }
+  .header-inner{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:baseline; gap:9px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:22px;
+    color:var(--paper-light);
+    z-index:2;
+  }
+  .logo em{ font-style:italic; color:var(--sanguine-light); font-weight:500; }
+  .logo .dot{ color: var(--brass); }
 
-        .btn-primary {
-            background: #3b82f6;
-            color: #fff;
-        }
-        .btn-primary:hover {
-            background: #2563eb;
-        }
+  .nav-links{
+    display:flex; align-items:center; gap:34px;
+  }
+  .nav-links a{
+    font-size:14.5px; font-weight:500; color:var(--paper);
+    position:relative; padding:4px 0; opacity:.86;
+    transition:opacity .2s ease;
+  }
+  .nav-links a:hover{ opacity:1; }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:100%; bottom:-2px; height:2px;
+    background:var(--sanguine-light);
+    transition:right .28s cubic-bezier(.5,0,.2,1);
+  }
+  .nav-links a:hover::after{ right:0; }
 
-        .btn-success {
-            background: #10b981;
-            color: #fff;
-        }
-        .btn-success:hover {
-            background: #059669;
-        }
+  .nav-cta{
+    background:var(--sanguine);
+    color:var(--paper-light) !important;
+    padding:10px 20px;
+    font-weight:600; font-size:14px;
+    border-radius:3px;
+    box-shadow:3px 3px 0 var(--brass);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .nav-cta:hover{ transform:translate(-2px,-2px); box-shadow:5px 5px 0 var(--brass); }
+  .nav-cta::after{ display:none; }
 
-        .btn-outline {
-            background: transparent;
-            border: 1px solid #2a3440;
-        }
-        .btn-outline:hover {
-            background: #1e2630;
-        }
+  .burger{
+    display:none;
+    width:34px; height:26px; position:relative; z-index:2; background:none; border:none; padding:0;
+  }
+  .burger span{
+    position:absolute; left:0; right:0; height:2px; background:var(--paper-light);
+    transition:all .3s ease;
+  }
+  .burger span:nth-child(1){ top:0; }
+  .burger span:nth-child(2){ top:12px; }
+  .burger span:nth-child(3){ top:24px; }
+  .burger.open span:nth-child(1){ top:12px; transform:rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ top:12px; transform:rotate(-45deg); }
 
-        /* ===== SALDO ===== */
-        .balance-card {
-            background: linear-gradient(135deg, #111a24, #0f141c);
-            border: 1px solid #1e2630;
-            border-radius: 20px;
-            padding: 24px 28px;
-            margin-bottom: 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse 90% 60% at 15% -10%, rgba(166,64,43,0.28), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 100% 0%, rgba(51,68,124,0.30), transparent 60%),
+      var(--ink);
+    color:var(--paper-light);
+    padding:168px 0 110px;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:36px;
+    align-items:center;
+  }
+  .hero-eyebrow{ color:var(--sanguine-light); }
+  .hero h1{
+    font-size:clamp(38px, 4.6vw, 62px);
+    color:var(--paper-light);
+    margin-top:18px;
+  }
+  .hero h1 .accent{
+    font-style:italic; font-weight:500;
+    color:var(--brass);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:17.5px;
+    max-width:480px;
+    color:rgba(246,241,227,0.78);
+  }
+  .hero-ctas{
+    display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:14px 26px;
+    font-weight:600; font-size:15px;
+    border-radius:3px;
+    border:1.5px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .2s ease, color .2s ease;
+  }
+  .btn-primary{
+    background:var(--sanguine); color:var(--paper-light);
+    box-shadow:4px 4px 0 var(--brass);
+  }
+  .btn-primary:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--brass); }
+  .btn-ghost{
+    border-color:rgba(246,241,227,0.35); color:var(--paper-light);
+  }
+  .btn-ghost:hover{ border-color:var(--paper-light); background:rgba(246,241,227,0.06); }
 
-        .balance-label {
-            font-size: 14px;
-            color: #8892a0;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+  .hero-trust{
+    display:flex; gap:28px; margin-top:46px; flex-wrap:wrap;
+  }
+  .hero-trust div{ display:flex; flex-direction:column; }
+  .hero-trust strong{ font-family:'Fraunces',serif; font-size:26px; color:var(--paper-light); }
+  .hero-trust span{ font-size:12.5px; color:rgba(246,241,227,0.6); text-transform:uppercase; letter-spacing:.08em; margin-top:2px;}
 
-        .balance-value {
-            font-size: 38px;
-            font-weight: 700;
-            color: #fff;
-        }
+  /* corkboard */
+  .corkboard{
+    position:relative;
+    height:520px;
+  }
+  .pin-card{
+    position:absolute;
+    background:var(--paper-light);
+    padding:10px 10px 26px;
+    border-radius:2px;
+    box-shadow:var(--shadow);
+    width:172px;
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  }
+  .pin-card:hover{ transform:rotate(0deg) scale(1.05) !important; box-shadow:0 24px 46px rgba(0,0,0,0.35); z-index:5; }
+  .pin-card .pin{
+    position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+    width:16px; height:16px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #e3b25e, var(--brass) 70%);
+    box-shadow:0 3px 5px rgba(0,0,0,0.4);
+  }
+  .pin-card figure{ margin:0; background:var(--paper-dark); aspect-ratio:1/1; overflow:hidden; }
+  .pin-card figcaption{
+    font-family:'Caveat', cursive; font-size:18px; text-align:center; color:var(--ink-soft);
+    margin-top:8px;
+  }
+  .pc1{ top:0;   left:6%;  width:190px; transform:rotate(-7deg); }
+  .pc2{ top:30px; left:52%; width:160px; transform:rotate(5deg); }
+  .pc3{ top:250px; left:2%; width:150px; transform:rotate(4deg); }
+  .pc4{ top:230px; left:44%; width:200px; transform:rotate(-4deg); }
+  .pc5{ top:0px; left:78%; width:130px; transform:rotate(9deg); display:none; }
 
-        .balance-value .change {
-            font-size: 18px;
-            font-weight: 600;
-            margin-left: 12px;
-        }
-        .change.positive {
-            color: #10b981;
-        }
-        .change.negative {
-            color: #ef4444;
-        }
+  .washi{
+    position:absolute; width:56px; height:20px;
+    background:rgba(182,137,58,0.55);
+    top:-10px; left:50%; transform:translateX(-50%) rotate(-2deg);
+  }
 
-        /* ===== ABAS ===== */
-        .tabs {
-            display: flex;
-            gap: 4px;
-            background: #111a24;
-            border-radius: 14px;
-            padding: 4px;
-            margin-bottom: 28px;
-            border: 1px solid #1e2630;
-            flex-wrap: wrap;
-        }
+  /* torn divider */
+  .torn{
+    height:46px;
+    background:var(--paper);
+    clip-path: polygon(0% 100%,3% 30%,6% 100%,9% 40%,12% 100%,15% 20%,18% 100%,21% 45%,24% 100%,27% 15%,30% 100%,33% 40%,36% 100%,39% 25%,42% 100%,45% 45%,48% 100%,51% 20%,54% 100%,57% 40%,60% 100%,63% 15%,66% 100%,69% 45%,72% 100%,75% 25%,78% 100%,81% 40%,84% 100%,87% 20%,90% 100%,93% 45%,96% 100%,99% 30%,100% 100%,100% 100%,0 100%);
+    margin-top:-1px;
+  }
 
-        .tab-btn {
-            flex: 1;
-            min-width: 120px;
-            background: transparent;
-            border: none;
-            color: #8892a0;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
+  /* ---------- section shells ---------- */
+  .section{ padding:108px 0; }
+  .section-dark{ background:var(--ink); color:var(--paper-light); }
+  .section-head{
+    max-width:620px;
+    margin-bottom:56px;
+  }
+  .section-head h2{
+    font-size:clamp(30px,3.4vw,42px);
+    margin-top:14px;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:16px;
+    color:rgba(28,26,22,0.68);
+  }
+  .section-dark .section-head p{ color:rgba(246,241,227,0.68); }
+  .section-dark .eyebrow{ color:var(--brass); }
+  .section-dark .eyebrow::before{ background:var(--brass); box-shadow:0 0 0 3px rgba(182,137,58,0.2); }
 
-        .tab-btn:hover {
-            color: #eaeef2;
-            background: #1a2532;
-        }
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
 
-        .tab-btn.active {
-            background: #2563eb;
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
-        }
+  /* ---------- sobre ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:center;
+  }
+  .about-portrait{
+    position:relative;
+    aspect-ratio:4/5;
+    background:var(--ink);
+    border:8px solid var(--paper-light);
+    box-shadow:var(--shadow);
+    transform:rotate(-2deg);
+  }
+  .about-portrait svg{ width:100%; height:100%; }
+  .about-tape{
+    position:absolute; top:-16px; right:24px; width:70px; height:24px;
+    background:rgba(182,137,58,0.55); transform:rotate(4deg);
+  }
+  .about-copy p + p{ margin-top:16px; }
+  .about-tags{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;
+  }
+  .about-tags span{
+    font-size:13px; font-weight:600; padding:7px 14px;
+    border:1.5px solid var(--line); border-radius:20px;
+    color:var(--ink-soft);
+  }
+  .signature{
+    font-family:'Caveat', cursive; font-size:34px; color:var(--sanguine);
+    margin-top:30px;
+  }
 
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.35s ease;
-        }
-        .tab-content.active {
-            display: block;
-        }
+  /* ---------- portfolio ---------- */
+  .filters{
+    display:flex; gap:10px; flex-wrap:wrap; margin-bottom:40px;
+  }
+  .filter-btn{
+    background:transparent; border:1.5px solid var(--line); color:var(--ink-soft);
+    padding:9px 18px; border-radius:20px; font-size:13.5px; font-weight:600;
+    transition:all .2s ease;
+  }
+  .filter-btn:hover{ border-color:var(--sanguine); color:var(--sanguine); }
+  .filter-btn.active{ background:var(--ink); border-color:var(--ink); color:var(--paper-light); }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(8px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+  .gallery{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:26px 22px;
+  }
+  .art-card{
+    background:var(--paper-light);
+    padding:10px 10px 20px;
+    box-shadow:0 10px 24px rgba(20,17,10,0.14);
+    transition:transform .3s ease, box-shadow .3s ease, opacity .3s ease;
+    cursor:default;
+  }
+  .art-card:nth-child(3n+1){ transform:rotate(-2.4deg); }
+  .art-card:nth-child(3n+2){ transform:rotate(1.6deg); }
+  .art-card:nth-child(3n){ transform:rotate(-1deg); }
+  .art-card:hover{ transform:rotate(0) translateY(-6px); box-shadow:0 22px 40px rgba(20,17,10,0.24); z-index:2; }
+  .art-card figure{ margin:0; aspect-ratio:1/1; overflow:hidden; background:var(--paper-dark); }
+  .art-card figure svg{ width:100%; height:100%; }
+  .art-card .meta{
+    display:flex; justify-content:space-between; align-items:baseline; margin-top:10px; padding:0 2px;
+  }
+  .art-card .meta strong{ font-family:'Fraunces',serif; font-size:14.5px; font-weight:600; }
+  .art-card .meta span{ font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--sanguine); font-weight:700; }
+  .art-card[data-cat]{ display:block; }
+  .art-card.hidden{ display:none; }
 
-        /* ===== TABELA DE AÇÕES ===== */
-        .table-wrapper {
-            background: #111a24;
-            border: 1px solid #1e2630;
-            border-radius: 16px;
-            overflow: hidden;
-            margin-bottom: 28px;
-        }
+  /* ---------- como funciona ---------- */
+  .steps{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    counter-reset:step;
+  }
+  .step{
+    position:relative; padding:0 26px 0 0;
+  }
+  .step:not(:last-child)::after{
+    content:"";
+    position:absolute; top:26px; left:calc(100% - 13px); width:calc(100% - 2px);
+    border-top:2px dashed rgba(246,241,227,0.22);
+  }
+  .step-num{
+    font-family:'Fraunces',serif; font-size:15px; font-weight:700;
+    width:52px; height:52px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--brass); color:var(--brass);
+    margin-bottom:22px;
+  }
+  .step h3{ font-size:19px; color:var(--paper-light); margin-bottom:10px; }
+  .step p{ font-size:14.5px; color:rgba(246,241,227,0.66); }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 15px;
-        }
+  /* ---------- preços ---------- */
+  .pricing{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  .price-tag{
+    position:relative;
+    background:var(--paper-light);
+    padding:38px 30px 32px;
+    box-shadow:var(--shadow);
+    clip-path: polygon(10% 0%, 100% 0%, 100% 92%, 92% 100%, 0% 100%, 0% 8%);
+    display:flex; flex-direction:column;
+  }
+  .price-tag.featured{
+    background:var(--ultramarine); color:var(--paper-light);
+    transform:translateY(-14px);
+  }
+  .price-tag.featured .price-desc,
+  .price-tag.featured .price-list li{ color:rgba(246,241,227,0.78); }
+  .price-tag.featured .price-list li::before{ color:var(--brass); }
+  .tag-hole{
+    position:absolute; top:16px; left:22px;
+    width:12px; height:12px; border-radius:50%;
+    background:var(--paper); box-shadow:inset 0 0 0 2px rgba(28,26,22,0.18);
+  }
+  .price-tag.featured .tag-hole{ background:var(--ultramarine-dark); box-shadow:inset 0 0 0 2px rgba(246,241,227,0.3); }
+  .price-badge{
+    align-self:flex-start;
+    font-family:'Caveat', cursive; font-size:15px; font-weight:700;
+    background:var(--sanguine); color:var(--paper-light);
+    padding:4px 12px; border-radius:2px; margin-bottom:16px; transform:rotate(-2deg);
+  }
+  .price-tag h3{ font-size:22px; margin-top:4px; }
+  .price-value{
+    font-family:'Fraunces', serif; font-size:42px; font-weight:700; margin-top:14px;
+  }
+  .price-value sup{ font-size:16px; font-weight:600; top:-1.1em; }
+  .price-value small{ font-size:14px; font-weight:500; opacity:.6; }
+  .price-desc{ margin-top:10px; font-size:14px; color:rgba(28,26,22,0.6); }
+  .price-list{ margin-top:22px; display:flex; flex-direction:column; gap:11px; flex:1; }
+  .price-list li{ font-size:14px; padding-left:22px; position:relative; color:var(--ink-soft); }
+  .price-list li::before{ content:"✓"; position:absolute; left:0; color:var(--sanguine); font-weight:700; }
+  .price-tag .btn{ margin-top:26px; justify-content:center; }
 
-        thead {
-            background: #0d1620;
-        }
+  /* ---------- depoimentos ---------- */
+  .testimonials{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .testimonial{
+    background:var(--paper-light);
+    padding:30px 26px;
+    border-left:3px solid var(--sanguine);
+    box-shadow:0 10px 24px rgba(20,17,10,0.10);
+  }
+  .stars{ color:var(--brass); letter-spacing:2px; font-size:15px; margin-bottom:14px;}
+  .testimonial p.quote{ font-size:15px; color:var(--ink-soft); font-style:italic; }
+  .testimonial .who{ display:flex; align-items:center; gap:12px; margin-top:20px; }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; color:#fff; font-size:14px;
+  }
+  .who strong{ display:block; font-size:13.5px; }
+  .who span{ display:block; font-size:12px; color:rgba(28,26,22,0.55); }
 
-        th {
-            text-align: left;
-            padding: 16px 20px;
-            color: #8892a0;
-            font-weight: 600;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
+  /* ---------- FAQ ---------- */
+  .faq-list{ max-width:760px; }
+  .faq-item{ border-bottom:1.5px solid var(--line); }
+  .faq-q{
+    width:100%; background:none; border:none; text-align:left;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 4px; font-family:'Fraunces',serif; font-size:17.5px; font-weight:600; color:var(--ink);
+  }
+  .faq-q .plus{
+    width:22px; height:22px; position:relative; flex:none; margin-left:20px;
+  }
+  .faq-q .plus::before, .faq-q .plus::after{
+    content:""; position:absolute; background:var(--sanguine); border-radius:2px;
+  }
+  .faq-q .plus::before{ top:50%; left:0; right:0; height:2px; transform:translateY(-50%); }
+  .faq-q .plus::after{ left:50%; top:0; bottom:0; width:2px; transform:translateX(-50%); transition:transform .25s ease; }
+  .faq-item.open .plus::after{ transform:translateX(-50%) rotate(90deg); opacity:0; }
+  .faq-a{
+    max-height:0; overflow:hidden; transition:max-height .35s ease;
+  }
+  .faq-a p{ padding:0 4px 24px; font-size:14.5px; color:rgba(28,26,22,0.68); max-width:600px; }
 
-        td {
-            padding: 14px 20px;
-            border-top: 1px solid #1a2532;
-        }
+  /* ---------- contato ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;
+  }
+  .contact-info h2{ font-size:clamp(28px,3.2vw,38px); color:var(--paper-light); }
+  .contact-info p{ margin-top:16px; color:rgba(246,241,227,0.68); max-width:400px; }
+  .contact-list{ margin-top:36px; display:flex; flex-direction:column; gap:18px; }
+  .contact-list li{ display:flex; gap:14px; align-items:flex-start; font-size:14.5px; color:rgba(246,241,227,0.86); }
+  .contact-list li .ic{ color:var(--brass); font-family:'Fraunces',serif; font-weight:700; }
+  .social-row{ display:flex; gap:12px; margin-top:34px; }
+  .social-row a{
+    width:42px; height:42px; border:1.5px solid rgba(246,241,227,0.28); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+    transition:all .2s ease;
+  }
+  .social-row a:hover{ background:var(--sanguine); border-color:var(--sanguine); }
 
-        .symbol {
-            font-weight: 700;
-            color: #fff;
-        }
+  .form-card{
+    background:var(--paper-light); padding:40px; box-shadow:var(--shadow); border-radius:3px;
+  }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .field{ margin-bottom:20px; }
+  .field label{
+    display:block; font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em;
+    margin-bottom:8px; color:var(--ink-soft);
+  }
+  .field input, .field select, .field textarea{
+    width:100%; padding:13px 14px; border:1.5px solid var(--line); background:var(--paper);
+    font-family:'Work Sans',sans-serif; font-size:14.5px; color:var(--ink); border-radius:2px;
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--sanguine); background:var(--paper-light); outline:none;
+  }
+  .field textarea{ resize:vertical; min-height:110px; }
+  .field.error input, .field.error textarea, .field.error select{ border-color:#a63d2b; background:#f7e9e4; }
+  .field .err-msg{ display:none; font-size:12px; color:var(--sanguine); margin-top:6px; }
+  .field.error .err-msg{ display:block; }
+  .form-submit{ width:100%; justify-content:center; border:none; }
+  .form-note{ font-size:12px; color:rgba(28,26,22,0.5); margin-top:14px; text-align:center; }
+  .form-success{
+    display:none; text-align:center; padding:30px 10px;
+  }
+  .form-success.show{ display:block; }
+  .form-success .check{
+    width:56px; height:56px; border-radius:50%; background:var(--sanguine); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 18px;
+  }
+  .form-success h3{ font-size:22px; }
+  .form-success p{ margin-top:10px; color:rgba(28,26,22,0.6); font-size:14.5px; }
 
-        .price {
-            font-weight: 600;
-        }
+  /* ---------- footer ---------- */
+  .footer{
+    background:var(--ink); color:rgba(246,241,227,0.55);
+    padding:44px 0 30px; font-size:13px;
+  }
+  .footer-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer a.top{ color:var(--brass); font-weight:600; }
 
-        .change-badge {
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 600;
-            display: inline-block;
-        }
-        .change-badge.positive {
-            background: #064e3b;
-            color: #34d399;
-        }
-        .change-badge.negative {
-            background: #7f1d1d;
-            color: #f87171;
-        }
+  /* ---------- back to top ---------- */
+  .to-top{
+    position:fixed; right:26px; bottom:26px; width:46px; height:46px; border-radius:50%;
+    background:var(--sanguine); color:#fff; border:none; font-size:16px; z-index:90;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transform:translateY(10px);
+    transition:opacity .3s ease, transform .3s ease;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+  }
+  .to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
 
-        /* ===== GRÁFICO ===== */
-        .chart-card {
-            background: #111a24;
-            border: 1px solid #1e2630;
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 28px;
-        }
-
-        .chart-card h3 {
-            font-size: 18px;
-            margin-bottom: 16px;
-            color: #c8d0d8;
-        }
-
-        .chart-container {
-            position: relative;
-            height: 300px;
-        }
-
-        /* ===== NOTÍCIAS / FEED ===== */
-        .news-feed {
-            background: #111a24;
-            border: 1px solid #1e2630;
-            border-radius: 16px;
-            padding: 20px 24px;
-        }
-
-        .news-feed h3 {
-            font-size: 18px;
-            margin-bottom: 14px;
-            color: #c8d0d8;
-        }
-
-        .news-item {
-            padding: 12px 0;
-            border-bottom: 1px solid #1a2532;
-            display: flex;
-            gap: 14px;
-            align-items: flex-start;
-        }
-        .news-item:last-child {
-            border-bottom: none;
-        }
-
-        .news-item .badge {
-            background: #1e293b;
-            padding: 2px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #94a3b8;
-            white-space: nowrap;
-        }
-
-        .news-item p {
-            color: #c8d0d8;
-            font-size: 15px;
-        }
-
-        .news-item .time {
-            color: #64748b;
-            font-size: 13px;
-            margin-left: auto;
-            white-space: nowrap;
-        }
-
-        /* ===== RESPONSIVO ===== */
-        @media (max-width: 700px) {
-            .balance-value {
-                font-size: 28px;
-            }
-            .header h1 {
-                font-size: 22px;
-            }
-            .tab-btn {
-                font-size: 13px;
-                padding: 10px 12px;
-                min-width: 80px;
-            }
-            .table-wrapper {
-                overflow-x: auto;
-            }
-            th,
-            td {
-                padding: 12px 14px;
-                font-size: 14px;
-            }
-            .btn {
-                padding: 8px 14px;
-                font-size: 13px;
-            }
-            .news-item {
-                flex-wrap: wrap;
-            }
-            .news-item .time {
-                margin-left: 0;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .balance-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .header-actions .btn span {
-                display: none;
-            }
-        }
-    </style>
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .about-grid, .contact-grid{ grid-template-columns:1fr; }
+    .hero-inner{ grid-template-columns:1fr; }
+    .corkboard{ height:380px; margin-top:20px; }
+    .steps{ grid-template-columns:repeat(2,1fr); row-gap:44px; }
+    .step:nth-child(2)::after{ display:none; }
+    .pricing{ grid-template-columns:1fr; }
+    .price-tag.featured{ transform:none; }
+    .testimonials{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed; inset:0 0 0 30%; top:0;
+      background:var(--ink); flex-direction:column; justify-content:center; align-items:flex-start;
+      padding:40px; gap:26px;
+      transform:translateX(100%); transition:transform .35s ease;
+    }
+    .nav-links.open{ transform:translateX(0); box-shadow:-20px 0 50px rgba(0,0,0,0.4); }
+    .nav-links a{ font-size:18px; }
+    .burger{ display:block; }
+    .form-row{ grid-template-columns:1fr; }
+    .wrap{ padding:0 22px; }
+    .hero{ padding-top:130px; }
+  }
+  @media (max-width:520px){
+    .gallery{ grid-template-columns:repeat(2,1fr); gap:16px; }
+    .steps{ grid-template-columns:1fr; }
+    .form-card{ padding:26px; }
+  }
+</style>
 </head>
 <body>
 
-    <div class="dashboard">
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">Traço <span class="dot">&</span> <em>Tinta</em></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#portfolio">Portfólio</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#precos">Preços</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#contato" class="nav-cta">Fazer encomenda</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
 
-        <!-- ===== HEADER ===== -->
-        <header class="header">
-            <h1><i class="fas fa-chart-line" style="margin-right:10px;color:#60a5fa;"></i> Meu Portfolio</h1>
-            <div class="header-actions">
-                <button class="btn btn-outline" onclick="atualizarTodos()">
-                    <i class="fas fa-sync-alt"></i> <span>Atualizar</span>
-                </button>
-                <button class="btn btn-primary" onclick="simularCompra()">
-                    <i class="fas fa-plus-circle"></i> <span>Simular Compra</span>
-                </button>
-            </div>
-        </header>
+<main id="top">
 
-        <!-- ===== SALDO ===== -->
-        <div class="balance-card" id="balanceCard">
-            <div>
-                <div class="balance-label"><i class="fas fa-wallet" style="margin-right:6px;"></i> Saldo Total</div>
-                <div class="balance-value" id="saldoTotal">R$ 45.230,00</div>
-            </div>
-            <div>
-                <span class="balance-label" style="display:block;text-align:right;">Variação hoje</span>
-                <span class="change positive" id="variacaoHoje"><i class="fas fa-arrow-up"></i> +2,34%</span>
-            </div>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow hero-eyebrow">Encomendas abertas · Vagas de agosto</span>
+        <h1>Sua ideia ganha <span class="accent">traço, cor</span> e vida.</h1>
+        <p class="lede">Ilustrações digitais autorais feitas sob encomenda — retratos, personagens originais e cenas completas, do rascunho aprovado por você até a arte final em alta resolução.</p>
+        <div class="hero-ctas">
+          <a href="#contato" class="btn btn-primary">Fazer minha encomenda</a>
+          <a href="#portfolio" class="btn btn-ghost">Ver portfólio</a>
         </div>
-
-        <!-- ===== ABAS ===== -->
-        <div class="tabs" id="tabContainer">
-            <button class="tab-btn active" data-tab="tab1"><i class="fas fa-list"></i> Minhas Ações</button>
-            <button class="tab-btn" data-tab="tab2"><i class="fas fa-chart-bar"></i> Gráfico</button>
-            <button class="tab-btn" data-tab="tab3"><i class="fas fa-newspaper"></i> Notícias</button>
+        <div class="hero-trust">
+          <div><strong>180+</strong><span>Encomendas entregues</span></div>
+          <div><strong>4.9/5</strong><span>Avaliação média</span></div>
+          <div><strong>~5 dias</strong><span>Prazo médio</span></div>
         </div>
+      </div>
 
-        <!-- ===== CONTEÚDO DAS ABAS ===== -->
-
-        <!-- ABA 1: Ações -->
-        <div class="tab-content active" id="tab1">
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ativo</th>
-                            <th>Preço</th>
-                            <th>Variação</th>
-                            <th>Quantidade</th>
-                            <th>Valor Total</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tabelaAcoes">
-                        <!-- Preenchido via JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;">
-                <button class="btn btn-success" onclick="atualizarPrecos()">
-                    <i class="fas fa-sync-alt"></i> Atualizar Preços
-                </button>
-            </div>
+      <div class="corkboard" aria-hidden="true">
+        <div class="pin-card pc1"><span class="pin"></span>
+          <figure>
+            <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#d8cdae"/><circle cx="100" cy="80" r="46" fill="none" stroke="#33447c" stroke-width="3"/><path d="M40 190 C 40 120 160 120 160 190" fill="none" stroke="#33447c" stroke-width="3"/><path d="M70 75 q30 -30 60 0" fill="none" stroke="#a4402b" stroke-width="3"/></svg>
+          </figure>
+          <figcaption>retrato — set. 12</figcaption>
         </div>
-
-        <!-- ABA 2: Gráfico -->
-        <div class="tab-content" id="tab2">
-            <div class="chart-card">
-                <h3><i class="fas fa-chart-area" style="margin-right:8px;color:#60a5fa;"></i> Evolução dos Preços (simulada)</h3>
-                <div class="chart-container">
-                    <canvas id="meuGrafico"></canvas>
-                </div>
-            </div>
+        <div class="pin-card pc2"><span class="pin"></span>
+          <figure>
+            <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e3d9bd"/><path d="M100 30 L140 100 L100 170 L60 100 Z" fill="none" stroke="#a4402b" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="#b6893a"/></svg>
+          </figure>
+          <figcaption>oc — luna</figcaption>
         </div>
-
-        <!-- ABA 3: Notícias -->
-        <div class="tab-content" id="tab3">
-            <div class="news-feed">
-                <h3><i class="fas fa-rss" style="margin-right:8px;color:#60a5fa;"></i> Últimas Notícias</h3>
-                <div id="feedNoticias">
-                    <!-- Preenchido via JavaScript -->
-                </div>
-            </div>
+        <div class="pin-card pc3"><span class="pin"></span>
+          <figure>
+            <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#cfc3a1"/><path d="M30 150 Q100 40 170 150" fill="none" stroke="#33447c" stroke-width="3"/><circle cx="70" cy="110" r="8" fill="#a4402b"/><circle cx="130" cy="110" r="8" fill="#a4402b"/></svg>
+          </figure>
+          <figcaption>cena — floresta</figcaption>
         </div>
-
+        <div class="pin-card pc4"><span class="pin"></span>
+          <figure>
+            <svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e3d9bd"/><path d="M50 160 L100 50 L150 160 Z" fill="none" stroke="#a4402b" stroke-width="3"/><path d="M75 120 L125 120" stroke="#33447c" stroke-width="3"/></svg>
+          </figure>
+          <figcaption>fanart — capa</figcaption>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <script>
-        // ============================================================
-        //  DADOS SIMULADOS
-        // ============================================================
+  <div class="torn" aria-hidden="true"></div>
 
-        const acoes = [
-            { symbol: 'PETR4', name: 'Petrobras', price: 38.75, qty: 150 },
-            { symbol: 'VALE3', name: 'Vale', price: 62.30, qty: 80 },
-            { symbol: 'ITUB4', name: 'Itaú', price: 34.90, qty: 200 },
-            { symbol: 'BBDC4', name: 'Bradesco', price: 18.45, qty: 120 },
-            { symbol: 'MGLU3', name: 'Magazine Luiza', price: 11.82, qty: 300 },
-        ];
+  <!-- SOBRE -->
+  <section class="section" id="sobre">
+    <div class="wrap about-grid">
+      <div class="reveal about-portrait">
+        <span class="about-tape" aria-hidden="true"></span>
+        <svg viewBox="0 0 300 375" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="375" fill="#27231d"/>
+          <circle cx="150" cy="150" r="70" fill="none" stroke="#e9e1cc" stroke-width="3"/>
+          <path d="M60 340 C60 250 240 250 240 340" fill="none" stroke="#e9e1cc" stroke-width="3"/>
+          <path d="M100 140 q50 -46 100 0" fill="none" stroke="#c66443" stroke-width="3"/>
+          <path d="M40 60 L260 60" stroke="#b6893a" stroke-width="2" stroke-dasharray="4 6"/>
+        </svg>
+      </div>
+      <div class="reveal about-copy">
+        <span class="eyebrow">Sobre o ateliê</span>
+        <h2>Um traço só seu, feito à mão — do jeito que você imaginou.</h2>
+        <p>Sou uma ilustradora digital e trabalho com encomendas há mais de três anos, transformando descrições, referências soltas e ideias na cabeça de clientes em ilustrações acabadas. Cada peça passa por um processo de esboço aprovado antes da finalização, para garantir que o resultado seja exatamente o que você tinha em mente.</p>
+        <p>Atendo personagens originais, fanart, retratos personalizados e cenas narrativas, sempre com entrega em alta resolução e arquivos prontos para impressão ou uso digital.</p>
+        <div class="about-tags">
+          <span>Retratos</span>
+          <span>Personagens originais</span>
+          <span>Fanart</span>
+          <span>Cenas & capas</span>
+          <span>Colorido e P&B</span>
+        </div>
+        <p class="signature">— até o próximo traço.</p>
+      </div>
+    </div>
+  </section>
 
-        let chartInstance = null;
+  <!-- PORTFÓLIO -->
+  <section class="section" id="portfolio" style="background:var(--paper-dark);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Portfólio</span>
+        <h2>Trabalhos recentes</h2>
+        <p>Uma seleção de encomendas entregues nos últimos meses. Cada uma foi construída junto com o cliente, do rascunho à versão final.</p>
+      </div>
 
-        // ============================================================
-        //  FUNÇÕES AUXILIARES
-        // ============================================================
+      <div class="filters reveal">
+        <button class="filter-btn active" data-filter="all">Tudo</button>
+        <button class="filter-btn" data-filter="retrato">Retratos</button>
+        <button class="filter-btn" data-filter="personagem">Personagens</button>
+        <button class="filter-btn" data-filter="cena">Cenas</button>
+        <button class="filter-btn" data-filter="pb">Preto & branco</button>
+      </div>
 
-        function randomFloat(min, max, decimals = 2) {
-            return +(Math.random() * (max - min) + min).toFixed(decimals);
+      <div class="gallery reveal" id="gallery">
+        <div class="art-card" data-cat="retrato">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#33447c"/><circle cx="100" cy="86" r="46" fill="none" stroke="#f6f1e3" stroke-width="4"/><path d="M40 190 C40 120 160 120 160 190" fill="none" stroke="#f6f1e3" stroke-width="4"/></svg></figure>
+          <div class="meta"><strong>Retrato · Anê</strong><span>Colorido</span></div>
+        </div>
+        <div class="art-card" data-cat="personagem">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#a4402b"/><path d="M100 30 L150 100 L100 170 L50 100 Z" fill="none" stroke="#f6f1e3" stroke-width="4"/></svg></figure>
+          <div class="meta"><strong>OC · Kaian</strong><span>Personagem</span></div>
+        </div>
+        <div class="art-card" data-cat="cena">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#b6893a"/><path d="M20 160 Q100 30 180 160" fill="none" stroke="#27231d" stroke-width="4"/><circle cx="100" cy="120" r="10" fill="#27231d"/></svg></figure>
+          <div class="meta"><strong>Cena · Travessia</strong><span>Ilustração</span></div>
+        </div>
+        <div class="art-card" data-cat="pb">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#e9e1cc"/><circle cx="100" cy="90" r="44" fill="none" stroke="#1c1a16" stroke-width="4"/><path d="M45 185 C45 120 155 120 155 185" fill="none" stroke="#1c1a16" stroke-width="4"/></svg></figure>
+          <div class="meta"><strong>Retrato · Studies</strong><span>P&B</span></div>
+        </div>
+        <div class="art-card" data-cat="personagem">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#27231d"/><path d="M60 170 L100 40 L140 170 Z" fill="none" stroke="#c66443" stroke-width="4"/><path d="M80 130 L120 130" stroke="#e9e1cc" stroke-width="3"/></svg></figure>
+          <div class="meta"><strong>OC · Fennik</strong><span>Personagem</span></div>
+        </div>
+        <div class="art-card" data-cat="retrato">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#c66443"/><circle cx="100" cy="86" r="46" fill="none" stroke="#27231d" stroke-width="4"/><path d="M75 78 q25 -22 50 0" fill="none" stroke="#27231d" stroke-width="3"/></svg></figure>
+          <div class="meta"><strong>Retrato · Duo</strong><span>Colorido</span></div>
+        </div>
+        <div class="art-card" data-cat="cena">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#33447c"/><path d="M10 150 L60 90 L100 140 L150 60 L190 150 Z" fill="none" stroke="#f6f1e3" stroke-width="4"/></svg></figure>
+          <div class="meta"><strong>Cena · Vale</strong><span>Paisagem</span></div>
+        </div>
+        <div class="art-card" data-cat="pb">
+          <figure><svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#f6f1e3"/><path d="M100 30 L140 100 L100 170 L60 100 Z" fill="none" stroke="#1c1a16" stroke-width="4"/></svg></figure>
+          <div class="meta"><strong>OC · Estudo</strong><span>P&B</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section section-dark" id="processo">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Da ideia à arte final, em quatro etapas</h2>
+        <p>Um processo simples e transparente, pensado para que você acompanhe cada fase da sua encomenda.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Escolha o pacote</h3>
+          <p>Selecione o tipo de ilustração e envie referências, descrição do personagem ou cena desejada.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>Rascunho aprovado</h3>
+          <p>Você recebe um esboço de composição e pose para aprovar ou pedir ajustes antes de seguir.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Cor e finalização</h3>
+          <p>Com o rascunho aprovado, a peça é colorida, sombreada e finalizada em alta resolução.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <h3>Entrega dos arquivos</h3>
+          <p>Você recebe os arquivos finais em PNG e PSD, prontos para uso digital ou impressão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREÇOS -->
+  <section class="section" id="precos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Preços</span>
+        <h2>Pacotes de encomenda</h2>
+        <p>Valores de referência — o orçamento final pode variar conforme complexidade, número de personagens e detalhes do cenário.</p>
+      </div>
+      <div class="pricing reveal">
+        <div class="price-tag">
+          <span class="tag-hole"></span>
+          <span class="price-badge hand">esboçado à mão</span>
+          <h3>Busto simples</h3>
+          <div class="price-value"><sup>$</sup>45</div>
+          <p class="price-desc">Ideal para avatares e referências rápidas de personagem.</p>
+          <ul class="price-list">
+            <li>Enquadramento de busto</li>
+            <li>Colorido plano com sombra simples</li>
+            <li>1 rodada de ajustes</li>
+            <li>Entrega em 3–5 dias</li>
+          </ul>
+          <a href="#contato" class="btn btn-ghost" style="border-color:var(--line); color:var(--ink);">Encomendar</a>
+        </div>
+
+        <div class="price-tag featured">
+          <span class="tag-hole"></span>
+          <span class="price-badge hand">mais pedido</span>
+          <h3>Retrato completo</h3>
+          <div class="price-value"><sup>$</sup>85</div>
+          <p class="price-desc">Corpo inteiro ou meio-corpo com fundo ilustrado simples.</p>
+          <ul class="price-list">
+            <li>Corpo inteiro ou 3/4</li>
+            <li>Colorido completo com luz e sombra</li>
+            <li>Fundo simples incluso</li>
+            <li>2 rodadas de ajustes</li>
+            <li>Entrega em 5–7 dias</li>
+          </ul>
+          <a href="#contato" class="btn btn-primary">Encomendar</a>
+        </div>
+
+        <div class="price-tag">
+          <span class="tag-hole"></span>
+          <span class="price-badge hand">para projetos maiores</span>
+          <h3>Cena ilustrada</h3>
+          <div class="price-value"><sup>$</sup>150<small>+</small></div>
+          <p class="price-desc">Composição com múltiplos personagens e cenário detalhado.</p>
+          <ul class="price-list">
+            <li>Até 3 personagens</li>
+            <li>Cenário e ambientação completos</li>
+            <li>Iluminação e efeitos especiais</li>
+            <li>3 rodadas de ajustes</li>
+            <li>Entrega em 10–14 dias</li>
+          </ul>
+          <a href="#contato" class="btn btn-ghost" style="border-color:var(--line); color:var(--ink);">Encomendar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section" id="depoimentos" style="background:var(--paper-dark);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Depoimentos</span>
+        <h2>O que dizem os clientes</h2>
+      </div>
+      <div class="testimonials reveal">
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Superou completamente minhas expectativas. O processo de aprovação do rascunho deixou tudo muito tranquilo.</p>
+          <div class="who">
+            <div class="avatar" style="background:var(--sanguine);">M</div>
+            <div><strong>Mariana C.</strong><span>Retrato personalizado</span></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p class="quote">Comunicação excelente do início ao fim, e o prazo foi respeitado direitinho. Já encomendei uma segunda peça.</p>
+          <div class="who">
+            <div class="avatar" style="background:var(--ultramarine);">R</div>
+            <div><strong>Rafael T.</strong><span>Personagem original</span></div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div class="stars">★★★★★</div>
+          <p class="quote">A cena ficou incrível, com muito mais detalhe do que eu esperava para o valor pago. Recomendo demais.</p>
+          <div class="who">
+            <div class="avatar" style="background:var(--brass);">L</div>
+            <div><strong>Luiza F.</strong><span>Cena ilustrada</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Antes de encomendar</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">Qual o prazo médio de entrega?<span class="plus"></span></button>
+          <div class="faq-a"><p>Depende do pacote escolhido: de 3 a 5 dias para bustos simples, até 10 a 14 dias para cenas completas com múltiplos personagens. Prazos são combinados antes do início do trabalho.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quais formas de pagamento são aceitas?<span class="plus"></span></button>
+          <div class="faq-a"><p>PayPal e Wise no momento. O pagamento é combinado em duas partes: 50% para reservar a vaga e 50% na aprovação do rascunho.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Posso usar a arte comercialmente?<span class="plus"></span></button>
+          <div class="faq-a"><p>Uso pessoal está sempre incluso. Para uso comercial (capas, produtos à venda, redes de marca), envie uma mensagem para combinarmos uma licença específica.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quantas revisões estão incluídas?<span class="plus"></span></button>
+          <div class="faq-a"><p>Cada pacote inclui um número de rodadas de ajuste na fase de rascunho. Alterações após a aprovação da etapa de cor podem ter custo adicional.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section section-dark" id="contato">
+    <div class="wrap contact-grid">
+      <div class="reveal contact-info">
+        <span class="eyebrow">Encomendas</span>
+        <h2>Vamos criar sua peça?</h2>
+        <p>Preencha o formulário com o máximo de detalhes possível. Referências de imagem ajudam bastante — você pode enviá-las por e-mail depois do primeiro contato.</p>
+        <ul class="contact-list">
+          <li><span class="ic">＠</span> ateliê@tracoetinta.art</li>
+          <li><span class="ic">⏱</span> Resposta em até 48h úteis</li>
+          <li><span class="ic">✎</span> Vagas limitadas por mês</li>
+        </ul>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="DeviantArt">DA</a>
+          <a href="#" aria-label="Twitter / X">X</a>
+          <a href="#" aria-label="Pixiv">PX</a>
+        </div>
+      </div>
+
+      <div class="reveal form-card" id="formCard">
+        <form id="commissionForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="field-nome">
+              <label for="nome">Nome</label>
+              <input type="text" id="nome" name="nome" placeholder="Seu nome">
+              <span class="err-msg">Digite seu nome.</span>
+            </div>
+            <div class="field" id="field-email">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="voce@email.com">
+              <span class="err-msg">Digite um e-mail válido.</span>
+            </div>
+          </div>
+          <div class="field" id="field-tipo">
+            <label for="tipo">Tipo de encomenda</label>
+            <select id="tipo" name="tipo">
+              <option value="">Selecione...</option>
+              <option>Busto simples</option>
+              <option>Retrato completo</option>
+              <option>Cena ilustrada</option>
+              <option>Outro / a combinar</option>
+            </select>
+            <span class="err-msg">Selecione um tipo de encomenda.</span>
+          </div>
+          <div class="field" id="field-descricao">
+            <label for="descricao">Descrição da ideia</label>
+            <textarea id="descricao" name="descricao" placeholder="Conte a ideia, referências e qualquer detalhe importante..."></textarea>
+            <span class="err-msg">Conte um pouco sobre a sua ideia.</span>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Enviar pedido de encomenda</button>
+          <p class="form-note">Ao enviar, você concorda em ser contatado por e-mail sobre esta encomenda.</p>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="check">✓</div>
+          <h3>Pedido enviado!</h3>
+          <p>Obrigada pelo interesse. A resposta chega em até 48h úteis no e-mail informado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>© 2026 Traço & Tinta. Todos os direitos reservados.</span>
+    <a href="#top" class="top">Voltar ao topo ↑</a>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+  // header scroll state
+  var header = document.getElementById('siteHeader');
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 40);
+    toTop.classList.toggle('show', y > 500);
+  });
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  // mobile nav
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true':'false');
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    });
+  });
+
+  // scroll reveal
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  // portfolio filter
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#gallery .art-card');
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      cards.forEach(function(c){
+        var show = (f === 'all' || c.getAttribute('data-cat') === f);
+        c.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(other){
+        if(other !== item){
+          other.classList.remove('open');
+          other.querySelector('.faq-a').style.maxHeight = null;
         }
+      });
+      item.classList.toggle('open', !isOpen);
+      a.style.maxHeight = !isOpen ? (a.scrollHeight + 'px') : null;
+    });
+  });
 
-        function gerarVariacao() {
-            return randomFloat(-3.5, 4.0, 2);
-        }
+  // form validation
+  var form = document.getElementById('commissionForm');
+  var formCard = document.getElementById('formCard');
+  var success = document.getElementById('formSuccess');
 
-        function formatarMoeda(valor) {
-            return 'R$ ' + valor.toFixed(2).replace('.', ',');
-        }
+  function setError(fieldId, hasError){
+    var el = document.getElementById(fieldId);
+    el.classList.toggle('error', hasError);
+  }
 
-        function calcularTotal() {
-            let total = 0;
-            acoes.forEach(a => total += a.price * a.qty);
-            document.getElementById('saldoTotal').textContent = formatarMoeda(total);
-            // variação simulada
-            const variacao = randomFloat(-1.5, 3.8, 2);
-            const sinal = variacao >= 0 ? '+' : '';
-            const el = document.getElementById('variacaoHoje');
-            el.className = 'change ' + (variacao >= 0 ? 'positive' : 'negative');
-            el.innerHTML = `<i class="fas fa-arrow-${variacao >= 0 ? 'up' : 'down'}"></i> ${sinal}${variacao}%`;
-        }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = document.getElementById('nome').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var tipo = document.getElementById('tipo').value;
+    var desc = document.getElementById('descricao').value.trim();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-        // ============================================================
-        //  RENDER: TABELA DE AÇÕES
-        // ============================================================
+    var ok = true;
+    if(nome.length < 2){ setError('field-nome', true); ok = false; } else setError('field-nome', false);
+    if(!emailOk){ setError('field-email', true); ok = false; } else setError('field-email', false);
+    if(!tipo){ setError('field-tipo', true); ok = false; } else setError('field-tipo', false);
+    if(desc.length < 10){ setError('field-descricao', true); ok = false; } else setError('field-descricao', false);
 
-        function renderizarTabela() {
-            const tbody = document.getElementById('tabelaAcoes');
-            tbody.innerHTML = '';
-            acoes.forEach(a => {
-                const variacao = gerarVariacao();
-                const classe = variacao >= 0 ? 'positive' : 'negative';
-                const sinal = variacao >= 0 ? '+' : '';
-                const total = a.price * a.qty;
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><span class="symbol">${a.symbol}</span> <span style="color:#8892a0;font-size:13px;">${a.name}</span></td>
-                    <td class="price">${formatarMoeda(a.price)}</td>
-                    <td><span class="change-badge ${classe}">${sinal}${variacao}%</span></td>
-                    <td>${a.qty}</td>
-                    <td>${formatarMoeda(total)}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-            calcularTotal();
-        }
+    if(!ok){
+      var firstError = form.querySelector('.field.error');
+      if(firstError){ firstError.querySelector('input,select,textarea').focus(); }
+      return;
+    }
 
-        // ============================================================
-        //  RENDER: NOTÍCIAS
-        // ============================================================
-
-        function renderizarNoticias() {
-            const feed = document.getElementById('feedNoticias');
-            const noticias = [
-                { texto: 'Petrobras anuncia novo plano de investimentos de US$ 102 bi.', tempo: 'Agora mesmo' },
-                { texto: 'Vale projeta alta na produção de minério de ferro para 2026.', tempo: 'Há 15 min' },
-                { texto: 'Itaú revisa projeção do PIB para 2026 para 2,8%.', tempo: 'Há 1 hora' },
-                { texto: 'Magazine Luiza registra recorde de vendas no marketplace.', tempo: 'Há 2 horas' },
-                { texto: 'Ibovespa opera em alta impulsionado por commodities.', tempo: 'Há 3 horas' },
-            ];
-            feed.innerHTML = noticias.map(n => `
-                <div class="news-item">
-                    <span class="badge">Destaque</span>
-                    <p>${n.texto}</p>
-                    <span class="time"><i class="far fa-clock"></i> ${n.tempo}</span>
-                </div>
-            `).join('');
-        }
-
-        // ============================================================
-        //  GRÁFICO (Chart.js)
-        // ============================================================
-
-        function criarGrafico() {
-            const ctx = document.getElementById('meuGrafico').getContext('2d');
-            const labels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-            // dados simulados para PETR4
-            const dados = labels.map(() => randomFloat(32, 44, 2));
-
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
-
-            chartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: 'PETR4 (simulado)',
-                        data: dados,
-                        borderColor: '#3b82f6',
-                        backgroundColor: 'rgba(59,130,246,0.08)',
-                        borderWidth: 2.5,
-                        fill: true,
-                        tension: 0.35,
-                        pointBackgroundColor: '#3b82f6',
-                        pointBorderColor: '#0b0e14',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            labels: { color: '#c8d0d8', font: { size: 13 } }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return 'R$ ' + context.parsed.y.toFixed(2);
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: { color: '#1a2532' },
-                            ticks: { color: '#8892a0' }
-                        },
-                        y: {
-                            grid: { color: '#1a2532' },
-                            ticks: { color: '#8892a0', callback: (v) => 'R$' + v.toFixed(0) }
-                        }
-                    },
-                    interaction: {
-                        intersect: false,
-                        mode: 'index'
-                    }
-                }
-            });
-        }
-
-        // ============================================================
-        //  AÇÕES DOS BOTÕES
-        // ============================================================
-
-        function atualizarPrecos() {
-            acoes.forEach(a => {
-                a.price = randomFloat(a.price * 0.92, a.price * 1.10, 2);
-                a.price = Math.max(a.price, 0.50);
-            });
-            renderizarTabela();
-            // atualiza gráfico com novo ponto
-            if (chartInstance) {
-                const dataset = chartInstance.data.datasets[0];
-                const novosDados = dataset.data.slice(1);
-                novosDados.push(randomFloat(32, 44, 2));
-                dataset.data = novosDados;
-                chartInstance.update();
-            }
-            // feedback visual rápido
-            const btn = document.querySelector('.btn-success');
-            btn.innerHTML = '<i class="fas fa-check-circle"></i> Atualizado!';
-            setTimeout(() => { btn.innerHTML = '<i class="fas fa-sync-alt"></i> Atualizar Preços'; }, 1200);
-        }
-
-        function atualizarTodos() {
-            atualizarPrecos();
-            renderizarNoticias();
-            const btn = document.querySelector('.btn-outline');
-            btn.innerHTML = '<i class="fas fa-check-circle"></i> <span>Tudo atualizado</span>';
-            setTimeout(() => { btn.innerHTML = '<i class="fas fa-sync-alt"></i> <span>Atualizar</span>'; }, 1400);
-        }
-
-        function simularCompra() {
-            const acao = acoes[Math.floor(Math.random() * acoes.length)];
-            const qtd = Math.floor(Math.random() * 50) + 10;
-            const valor = acao.price * qtd;
-            alert(`💰 Compra simulada: ${qtd} ações de ${acao.symbol} por ${formatarMoeda(valor)}`);
-            // atualiza quantidade
-            acao.qty += qtd;
-            renderizarTabela();
-        }
-
-        // ============================================================
-        //  SISTEMA DE ABAS
-        // ============================================================
-
-        document.querySelectorAll('.tab-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-                this.classList.add('active');
-                document.getElementById(this.dataset.tab).classList.add('active');
-                // redimensiona gráfico se a aba 2 for ativada
-                if (this.dataset.tab === 'tab2' && chartInstance) {
-                    setTimeout(() => chartInstance.resize(), 150);
-                }
-            });
-        });
-
-        // ============================================================
-        //  ATUALIZAÇÃO AUTOMÁTICA (a cada 30 segundos)
-        // ============================================================
-
-        setInterval(() => {
-            atualizarPrecos();
-        }, 30000);
-
-        // ============================================================
-        //  INICIALIZAÇÃO
-        // ============================================================
-
-        renderizarTabela();
-        renderizarNoticias();
-        criarGrafico();
-
-        console.log('🚀 Dashboard da Bolsa carregado!');
-        console.log('💡 Dica: os dados são simulados para demonstração.');
-    </script>
+    form.style.display = 'none';
+    success.classList.add('show');
+  });
+})();
+</script>
 
 </body>
 </html>
