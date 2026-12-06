@@ -5,57 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Nave Atari</title>
 <style>
-  html,body { margin:0; height:100%; background:radial-gradient(circle at center,#150a30,#02000a); display:flex; flex-direction:column; justify-content:center; align-items:center; overflow:hidden; touch-action:none; user-select:none; }
-  
-  .game-container {
-    position: relative;
-    height: 100vh;
-    width: 100vw;
+  /* O SEGREDO ESTÁ AQUI: Dividir a tela em coluna */
+  html, body { 
+    margin: 0; 
+    padding: 0;
+    height: 100%; 
+    background: #05020f; 
+    overflow: hidden; 
+    touch-action: none; 
+    user-select: none;
     display: flex;
     flex-direction: column;
+  }
+
+  /* ÁREA DO JOGO (Ocupa todo o espaço restante) */
+  .game-area {
+    flex: 1;
+    display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle at center, #150a30, #02000a);
   }
 
   canvas { 
-    height: 100%; 
-    width: auto; 
+    max-height: 100%; 
     max-width: 100%; 
     image-rendering: pixelated; 
     display: block;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
   }
 
-  /* NOVO: ÁREA DOS CONTROLES COM FUNDO ESCURO */
+  /* ÁREA DOS CONTROLES (Fixa embaixo) */
   .touch-controls {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 110px; /* Altura da barra de controles */
-    background: linear-gradient(to top, rgba(5, 2, 15, 0.95), rgba(5, 2, 15, 0.7));
-    backdrop-filter: blur(4px);
+    height: 120px; /* Altura reservada para os botões */
+    background: #080a14; /* Cor escura para os botões */
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 20px;
-    pointer-events: auto; 
+    padding: 0 30px;
+    border-top: 2px solid #1a2238;
     box-sizing: border-box;
   }
 
   .dpad {
     display: flex;
-    gap: 15px;
+    gap: 20px;
   }
 
   .btn {
-    width: 70px;
-    height: 70px;
-    background: rgba(77, 216, 255, 0.15);
+    width: 75px;
+    height: 75px;
+    background: rgba(77, 216, 255, 0.1);
     border: 2px solid rgba(77, 216, 255, 0.4);
     border-radius: 50%;
     color: #4dd8ff;
-    font-size: 30px;
-    font-weight: bold;
+    font-size: 32px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -63,33 +68,39 @@
   }
   
   .btn:active {
-    background: rgba(77, 216, 255, 0.5);
+    background: rgba(77, 216, 255, 0.4);
     transform: scale(0.95);
   }
 
   .btn.fire {
-    width: 85px;
-    height: 85px;
-    background: rgba(255, 77, 109, 0.15);
+    width: 90px;
+    height: 90px;
+    background: rgba(255, 77, 109, 0.1);
     border: 2px solid rgba(255, 77, 109, 0.4);
     color: #ff4d6d;
     font-size: 22px;
+    font-weight: bold;
   }
   
   .btn.fire:active {
-    background: rgba(255, 77, 109, 0.5);
+    background: rgba(255, 77, 109, 0.4);
   }
 
-  @media (min-width: 800px) {
-    .touch-controls { display: none; } /* Esconde no PC */
+  /* Esconde a barra de controles no PC se quiser, ou deixa pra testar no mouse */
+  @media (min-width: 900px) {
+    .touch-controls { display: none; }
+    .game-area { padding: 20px; }
   }
 </style>
 </head>
 <body>
-<div class="game-container">
-  <canvas id="c" width="520" height="680"></canvas>
 
-  <!-- BOTÕES COM FUNDO PRÓPRIO -->
+  <!-- Área de cima: Jogo -->
+  <div class="game-area">
+    <canvas id="c" width="520" height="680"></canvas>
+  </div>
+
+  <!-- Área de baixo: Botões (Separada do jogo) -->
   <div class="touch-controls">
     <div class="dpad">
       <div class="btn" id="btn-left">◀</div>
@@ -97,7 +108,6 @@
     </div>
     <div class="btn fire" id="btn-fire">TIRO</div>
   </div>
-</div>
 
 <script>
 const c = document.getElementById("c"), ctx = c.getContext("2d");
@@ -193,7 +203,7 @@ const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
 const estrelas = Array.from({ length: 100 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .2 + Math.random() * 1.4 }));
 
 // ================= ESTADO =================
-// NOVO: Nave subiu de H - 62 para H - 120
+// Nave sobe para H - 120 para ficar bem no meio da área de jogo
 let estado = "jogando", nave = { x: W / 2, y: H - 120, vx: 0, cool: 0, inv: 0 };
 let tiros = [], etiros = [], bombas = [], parts = [], ondasChoque = [], inimigos = [];
 let pontos = 0, vidas = 3, onda = 1, shake = 0, dir = 1, fireT = 0, bombT = 0, banner = 120, animT = 0, fimT = 0, tempo = 0;
@@ -310,7 +320,7 @@ function atualiza(dt) {
 
   bombas.forEach(b => {
     b.y += b.vy * dt; b.t += dt;
-    if (b.y >= H - 80) { b.morto = true; explodeBomba(b); } // Bombas explodem mais acima agora
+    if (b.y >= H - 50) { b.morto = true; explodeBomba(b); }
     else if (Math.hypot(b.x - nave.x, b.y - nave.y) < 22) { b.morto = true; explodeBomba(b); }
   });
 
@@ -353,9 +363,8 @@ function desenha() {
   ctx.save();
   if (shake > .5) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
 
-  // Chão neon sobe para H - 80 para ficar acima da barra de controles
   ctx.shadowColor = "#00ffc8"; ctx.shadowBlur = 14;
-  ctx.fillStyle = "#00ffc8"; ctx.fillRect(0, H - 80, W, 2);
+  ctx.fillStyle = "#00ffc8"; ctx.fillRect(0, H - 50, W, 2);
   ctx.shadowBlur = 0;
 
   const f = Math.floor(animT / 30) % 2;
@@ -406,7 +415,7 @@ function desenha() {
 
   txt("PONTOS " + String(pontos).padStart(6, "0"), 12, 26, 18, "#ffffff");
   for (let i = 0; i < vidas; i++) desenhaSprite(SPR.nave, "#4dffb8", 2, W - 26 - i * 32, 20);
-  txt("ONDA " + onda, 12, H - 88, 12, "#8d7bff"); // Texto subiu junto com o chão
+  txt("ONDA " + onda, 12, H - 58, 12, "#8d7bff"); 
 
   if (banner > 0 && estado === "jogando") {
     banner -= 1; ctx.globalAlpha = Math.min(1, banner / 40);
@@ -417,7 +426,7 @@ function desenha() {
     ctx.fillStyle = "rgba(0,0,10,.65)"; ctx.fillRect(0, 0, W, H);
     txt("FIM DE JOGO", W / 2, H / 2 - 20, 46, "#ff4d6d", "center");
     txt("PONTOS: " + pontos, W / 2, H / 2 + 24, 22, "#ffffff", "center");
-    if (fimT <= 0 && Math.floor(tempo / 25) % 2 === 0) txt("TOQUE NA TELA P/ VOLTAR", W / 2, H / 2 + 100, 18, "#4dffb8", "center");
+    if (fimT <= 0 && Math.floor(tempo / 25) % 2 === 0) txt("TOQUE P/ VOLTAR", W / 2, H / 2 + 100, 18, "#4dffb8", "center");
   }
 }
 
