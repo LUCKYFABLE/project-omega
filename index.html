@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arcade do Pai — Jogos</title>
-<meta name="description" content="Três jogos clássicos para jogar no celular ou no computador.">
+<meta name="description" content="Jogos clássicos para jogar no celular ou no computador.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,6 @@
     --neon-green:#4dffb8;
     --neon-yellow:#ffe14d;
     --line:rgba(120,140,220,0.18);
-    --shadow:0 18px 40px rgba(0,0,0,0.5);
     --radius:12px;
   }
 
@@ -47,15 +46,15 @@
   p{margin:0;line-height:1.6;}
 
   .wrap{
-    max-width:1100px;
+    max-width:1000px;
     margin:0 auto;
-    padding:0 24px;
+    padding:0 20px;
   }
 
   /* ---------- HERO ---------- */
   .hero{
     text-align:center;
-    padding:80px 0 50px;
+    padding:60px 0 40px;
   }
   .hero .tag{
     display:inline-block;
@@ -66,33 +65,33 @@
     padding:8px 14px;
     border:1px solid var(--line);
     border-radius:999px;
-    margin-bottom:28px;
+    margin-bottom:24px;
     text-transform:uppercase;
   }
   .hero h1{
     font-family:'Press Start 2P', monospace;
-    font-size:clamp(22px, 5vw, 38px);
+    font-size:clamp(20px, 5vw, 32px);
     line-height:1.35;
     color:var(--ink);
     text-shadow:0 0 20px rgba(77,216,255,0.4);
-    margin-bottom:20px;
+    margin-bottom:16px;
   }
   .hero h1 span{ color:var(--neon-green); }
   .hero p{
     color:var(--ink-soft);
-    font-size:16px;
-    max-width:520px;
+    font-size:15px;
+    max-width:480px;
     margin:0 auto;
   }
 
   /* ---------- GRID DE JOGOS ---------- */
   .games{
-    padding:20px 0 100px;
+    padding:10px 0 80px;
   }
   .games-grid{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
-    gap:24px;
+    gap:20px;
   }
 
   .game-card{
@@ -104,10 +103,13 @@
     flex-direction:column;
     transition:transform .25s ease, background .25s ease, border-color .25s ease;
   }
-  .game-card:hover{
-    transform:translateY(-6px);
-    background:var(--bg-card-hover);
-    border-color:rgba(120,140,220,0.4);
+  
+  @media (hover:hover) {
+    .game-card:hover{
+      transform:translateY(-6px);
+      background:var(--bg-card-hover);
+      border-color:rgba(120,140,220,0.4);
+    }
   }
 
   .game-thumb{
@@ -123,7 +125,7 @@
     position:absolute;
     top:12px; left:12px;
     font-family:'Press Start 2P', monospace;
-    font-size:9px;
+    font-size:8px;
     padding:6px 10px;
     border-radius:6px;
     text-transform:uppercase;
@@ -140,13 +142,13 @@
   }
 
   .game-body{
-    padding:22px 22px 24px;
+    padding:18px 18px 20px;
     display:flex;
     flex-direction:column;
     flex:1;
   }
   .game-body h3{
-    font-size:20px;
+    font-size:19px;
     margin-bottom:8px;
     color:var(--ink);
   }
@@ -154,14 +156,14 @@
     font-size:14px;
     color:var(--ink-soft);
     flex:1;
+    margin-bottom:20px;
   }
   .game-body .play-btn{
-    margin-top:20px;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     gap:8px;
-    padding:13px 20px;
+    padding:14px 20px; /* Botão mais alto para dedo */
     border-radius:8px;
     font-weight:700;
     font-size:14px;
@@ -171,6 +173,7 @@
     transition:filter .2s ease, transform .15s ease;
     text-transform:uppercase;
     letter-spacing:0.06em;
+    width: 100%;
   }
   .game-body .play-btn:hover{ filter:brightness(1.12); }
   .game-body .play-btn:active{ transform:scale(0.97); }
@@ -184,28 +187,29 @@
   /* ---------- FOOTER ---------- */
   .footer{
     border-top:1px solid var(--line);
-    padding:30px 0;
+    padding:24px 0;
     text-align:center;
     color:var(--ink-soft);
-    font-size:13px;
+    font-size:12px;
   }
   .footer .hand{
     font-family:'Press Start 2P', monospace;
-    font-size:10px;
+    font-size:9px;
     color:var(--neon);
-    margin-bottom:8px;
+    margin-bottom:6px;
     display:block;
   }
 
   /* ---------- RESPONSIVO ---------- */
-  @media (max-width:900px){
-    .games-grid{ grid-template-columns:repeat(2,1fr); }
-  }
-  @media (max-width:600px){
-    .hero{ padding:56px 0 36px; }
-    .games-grid{ grid-template-columns:1fr; gap:18px; }
-    .wrap{ padding:0 18px; }
-    .games{ padding-bottom:70px; }
+  @media (max-width:850px){
+    .games-grid{ 
+      grid-template-columns:1fr; 
+      gap:16px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .hero{ padding:40px 0 30px; }
+    .games{ padding-bottom:50px; }
   }
 </style>
 </head>
@@ -215,7 +219,7 @@
   <div class="wrap">
     <span class="tag">arcade do pai</span>
     <h1>Escolha um jogo<br><span>e divirta-se</span></h1>
-    <p>Três jogos clássicos pra jogar direto no navegador. Funciona no celular e no computador.</p>
+    <p>Jogos clássicos pra jogar direto no navegador. Funciona no celular e no computador.</p>
   </div>
 </section>
 
