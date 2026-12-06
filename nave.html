@@ -25,22 +25,26 @@
     display: block;
   }
 
-  /* CONTROLES DE TOQUE (MOBILE) */
+  /* NOVO: ÁREA DOS CONTROLES COM FUNDO ESCURO */
   .touch-controls {
     position: absolute;
-    bottom: 20px;
+    bottom: 0;
     left: 0;
     right: 0;
+    height: 110px; /* Altura da barra de controles */
+    background: linear-gradient(to top, rgba(5, 2, 15, 0.95), rgba(5, 2, 15, 0.7));
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 0 20px;
-    pointer-events: none; 
+    pointer-events: auto; 
+    box-sizing: border-box;
   }
 
   .dpad {
     display: flex;
     gap: 15px;
-    pointer-events: auto;
   }
 
   .btn {
@@ -64,13 +68,12 @@
   }
 
   .btn.fire {
-    width: 80px;
-    height: 80px;
+    width: 85px;
+    height: 85px;
     background: rgba(255, 77, 109, 0.15);
     border: 2px solid rgba(255, 77, 109, 0.4);
     color: #ff4d6d;
-    font-size: 20px;
-    pointer-events: auto;
+    font-size: 22px;
   }
   
   .btn.fire:active {
@@ -78,7 +81,7 @@
   }
 
   @media (min-width: 800px) {
-    .touch-controls { display: none; } 
+    .touch-controls { display: none; } /* Esconde no PC */
   }
 </style>
 </head>
@@ -86,7 +89,7 @@
 <div class="game-container">
   <canvas id="c" width="520" height="680"></canvas>
 
-  <!-- BOTÕES PARA CELULAR -->
+  <!-- BOTÕES COM FUNDO PRÓPRIO -->
   <div class="touch-controls">
     <div class="dpad">
       <div class="btn" id="btn-left">◀</div>
@@ -190,13 +193,14 @@ const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
 const estrelas = Array.from({ length: 100 }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .2 + Math.random() * 1.4 }));
 
 // ================= ESTADO =================
-let estado = "jogando", nave = { x: W / 2, y: H - 62, vx: 0, cool: 0, inv: 0 };
+// NOVO: Nave subiu de H - 62 para H - 120
+let estado = "jogando", nave = { x: W / 2, y: H - 120, vx: 0, cool: 0, inv: 0 };
 let tiros = [], etiros = [], bombas = [], parts = [], ondasChoque = [], inimigos = [];
 let pontos = 0, vidas = 3, onda = 1, shake = 0, dir = 1, fireT = 0, bombT = 0, banner = 120, animT = 0, fimT = 0, tempo = 0;
 const teclas = {};
 
 function novoJogo() {
-  nave = { x: W / 2, y: H - 62, vx: 0, cool: 0, inv: 0 };
+  nave = { x: W / 2, y: H - 120, vx: 0, cool: 0, inv: 0 };
   tiros = []; etiros = []; bombas = []; parts = []; ondasChoque = [];
   pontos = 0; vidas = 3; onda = 1; shake = 0;
   criaOnda(); estado = "jogando";
@@ -306,7 +310,7 @@ function atualiza(dt) {
 
   bombas.forEach(b => {
     b.y += b.vy * dt; b.t += dt;
-    if (b.y >= H - 32) { b.morto = true; explodeBomba(b); }
+    if (b.y >= H - 80) { b.morto = true; explodeBomba(b); } // Bombas explodem mais acima agora
     else if (Math.hypot(b.x - nave.x, b.y - nave.y) < 22) { b.morto = true; explodeBomba(b); }
   });
 
@@ -349,8 +353,9 @@ function desenha() {
   ctx.save();
   if (shake > .5) ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake);
 
+  // Chão neon sobe para H - 80 para ficar acima da barra de controles
   ctx.shadowColor = "#00ffc8"; ctx.shadowBlur = 14;
-  ctx.fillStyle = "#00ffc8"; ctx.fillRect(0, H - 24, W, 2);
+  ctx.fillStyle = "#00ffc8"; ctx.fillRect(0, H - 80, W, 2);
   ctx.shadowBlur = 0;
 
   const f = Math.floor(animT / 30) % 2;
@@ -401,7 +406,7 @@ function desenha() {
 
   txt("PONTOS " + String(pontos).padStart(6, "0"), 12, 26, 18, "#ffffff");
   for (let i = 0; i < vidas; i++) desenhaSprite(SPR.nave, "#4dffb8", 2, W - 26 - i * 32, 20);
-  txt("ONDA " + onda, 12, H - 6, 12, "#8d7bff");
+  txt("ONDA " + onda, 12, H - 88, 12, "#8d7bff"); // Texto subiu junto com o chão
 
   if (banner > 0 && estado === "jogando") {
     banner -= 1; ctx.globalAlpha = Math.min(1, banner / 40);
